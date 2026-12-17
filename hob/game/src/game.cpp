@@ -1,18 +1,18 @@
 #include "game.hpp"
-#include "configuration.hpp"
+
 #include "application.hpp"
+#include "config.hpp"
 
 namespace hob
 {
 
-void run_game(const std::string_view configuration_file)
+void run_game(const std::string_view config_file)
 {
-	const configuration configuration = configuration_file;
-	engine::application application = { sf::VideoMode{ { configuration.get_width(), configuration.get_height() } }, configuration.get_title(), configuration.get_scenes_directory() };
+	const config        config = config_file;
+	engine::application app    = { sf::VideoMode{ { config.get_width(), config.get_height() } }, config.get_title(), config.get_scenes_directory() };
 
-	application.set_icon(configuration.get_icon());
-	application.run(configuration.get_starting_scene());
+	app.set_icon(config.get_icon());
+	app.run(config.get_starting_scene());
 }
 
 } // namespace hob
-

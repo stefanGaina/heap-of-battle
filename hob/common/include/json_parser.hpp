@@ -1,6 +1,7 @@
 #pragma once
 
 #include "asset_manager.hpp"
+#include "export.hpp"
 
 namespace hob
 {
@@ -13,10 +14,11 @@ using text_map = std::unordered_map<std::string, std::shared_ptr<sf::Text>>;
 
 using texture_map = std::unordered_map<std::string, std::shared_ptr<sf::Texture>>;
 
-class json_parser final
+class HOB_API json_parser final
 {
 public:
-	json_parser(std::string_view file_path, engine::asset_manager& assets);
+	json_parser(std::string_view       file_path,
+	            engine::asset_manager& assets);
 
 	~json_parser() noexcept;
 
@@ -31,4 +33,3 @@ private:
 };
 
 } // namespace hob
-

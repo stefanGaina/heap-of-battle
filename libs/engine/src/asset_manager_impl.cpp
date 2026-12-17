@@ -4,16 +4,19 @@ namespace hob::engine
 {
 
 asset_manager_impl::asset_manager_impl()
-	: textures{}
-	, fonts{}
-	, sounds{}
-	, songs{}
+    : textures{}
+    , fonts{}
+    , sounds{}
+    , songs{}
 {
 }
 
-sf::Sprite asset_manager_impl::create_sprite(const std::filesystem::path& texture_path, const sf::Vector2f& scale, const sf::IntRect& dimension)
+sf::Sprite asset_manager_impl::create_sprite(const std::filesystem::path& texture_path,
+                                             const sf::Vector2f&          scale,
+                                             const sf::IntRect&           dimension)
 {
-	sf::Sprite sprite = sf::IntRect{ { 0, 0 }, { 0, 0 } } == dimension ? sf::Sprite{ get_texture(texture_path) } : sf::Sprite{ get_texture(texture_path), dimension };
+	sf::Sprite sprite =
+	    sf::IntRect{ { 0, 0 }, { 0, 0 } } == dimension ? sf::Sprite{ get_texture(texture_path) } : sf::Sprite{ get_texture(texture_path), dimension };
 
 	sprite.setScale(scale);
 	return sprite;
@@ -64,4 +67,3 @@ const sf::SoundBuffer& asset_manager_impl::get_sound_buffer(const std::filesyste
 }
 
 } // namespace hob::engine
-

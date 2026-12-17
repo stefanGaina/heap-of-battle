@@ -6,13 +6,15 @@ namespace hob::engine
 {
 
 asset_manager::asset_manager()
-	: pimpl{ std::make_unique<asset_manager_impl>() }
+    : pimpl{ std::make_unique<asset_manager_impl>() }
 {
 }
 
 asset_manager::~asset_manager() noexcept = default;
 
-sf::Sprite asset_manager::create_sprite(const std::filesystem::path& texture_path, const sf::Vector2f& scale, const sf::IntRect& dimension)
+sf::Sprite asset_manager::create_sprite(const std::filesystem::path& texture_path,
+                                        const sf::Vector2f&          scale,
+                                        const sf::IntRect&           dimension)
 {
 	assert(nullptr != pimpl);
 	return pimpl->create_sprite(texture_path, scale, dimension);
@@ -49,4 +51,3 @@ void asset_manager::scene_loaded(const bool is_successful)
 }
 
 } // namespace hob::engine
-

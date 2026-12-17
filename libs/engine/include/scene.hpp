@@ -1,42 +1,38 @@
-////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////
-
 #pragma once
 
-////////////////////////////////////////////////////////////
-/// HEADER FILE INCLUDES
-////////////////////////////////////////////////////////////
-
-#include <vector>
-#include <forward_list>
-#include <memory>
 #include <SFML/Graphics/Drawable.hpp>
 #include <SFML/Window/Event.hpp>
+#include <forward_list>
+#include <memory>
+#include <vector>
 
-////////////////////////////////////////////////////////////
-/// FORWARD DECLARATIONS
-////////////////////////////////////////////////////////////
+#include "export.hpp"
 
 namespace hob::engine
 {
 
 class asset_manager;
-class application_interface;
+class application_if;
 
-////////////////////////////////////////////////////////////
-/// TYPE DEFINITIONS
-////////////////////////////////////////////////////////////
+using drawable_ref = std::reference_wrapper<sf::Drawable>;
 
-using drawable_reference = std::reference_wrapper<sf::Drawable>;
+using drawable_list = std::forward_list<drawable_ref>;
 
-using drawable_list = std::forward_list<drawable_reference>;
-
-class scene
+class HOB_API scene
 {
 public:
-	scene(application_interface& app_interface, asset_manager& assets);
+	scene(application_if& app,
+	      asset_manager&  assets);
 
 	virtual ~scene() noexcept;
+
+	scene(const scene&) = delete;
+
+	scene(scene&&) noexcept = delete;
+
+	scene& operator=(const scene&) = delete;
+
+	scene& operator=(scene&&) noexcept = delete;
 
 	void handle_event(const sf::Event& event);
 
@@ -45,7 +41,7 @@ public:
 	virtual drawable_list get_drawables() = 0;
 
 protected:
-	application_interface& app_interface;
+	application_if& app;
 
 	asset_manager& assets;
 
@@ -101,11 +97,7 @@ private:
 	virtual void on_update(float delta_time);
 };
 
-////////////////////////////////////////////////////////////
-/// FUNCTION DECLARATIONS
-////////////////////////////////////////////////////////////
-
-extern "C" scene* create_scene(application_interface& app_interface, asset_manager& assets);
+extern "C" HOB_API scene* create_scene(application_if& app,
+                                       asset_manager&  assets);
 
 } // namespace hob::engine
-

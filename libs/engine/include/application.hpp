@@ -1,29 +1,25 @@
 #pragma once
 
-#include <memory>
-#include <filesystem>
 #include <SFML/Window/VideoMode.hpp>
+#include <filesystem>
+#include <memory>
 
-#include "application_interface.hpp"
+#include "application_if.hpp"
 
 namespace hob::engine
 {
 
 class application_impl;
 
-class application final : public application_interface
+class HOB_API application final : public application_if
 {
 public:
-	application(const sf::VideoMode& mode, const std::string& title, const std::filesystem::path& scenes_directory);
+	application(const sf::VideoMode&         mode,
+	            const std::string&           title,
+	            const std::filesystem::path& scenes_directory);
 
 	~application() noexcept;
 
-	///
-	/// \brief
-	///
-	/// \param scene_name:
-	/// \returns void
-	///
 	void run(const std::string& scene_name);
 
 	void run();
@@ -34,11 +30,8 @@ public:
 
 	void stop() override;
 
-	void toggle_fullscreen() override;
-
 private:
 	const std::unique_ptr<application_impl> pimpl;
 };
 
 } // namespace hob::engine
-

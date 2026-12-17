@@ -5,8 +5,10 @@
 namespace hob
 {
 
-json_parser::json_parser(const std::string_view file_path, engine::asset_manager& assets)
-	: pimpl{ std::make_unique<json_parser_impl>(file_path, assets) }
+json_parser::json_parser(const std::string_view file_path,
+                         engine::asset_manager& assets)
+    : pimpl{ std::make_unique<json_parser_impl>(file_path,
+	                                            assets) }
 {
 }
 
@@ -31,4 +33,3 @@ text_map json_parser::get_texts() const
 }
 
 } // namespace hob
-

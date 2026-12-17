@@ -7,13 +7,17 @@
 namespace hob::engine
 {
 
-application_impl::application_impl(const sf::VideoMode& mode, const std::string& title, const std::filesystem::path& scenes_directory)
-	: window{ mode, title, sf::Style::Titlebar | sf::Style::Close }
-	, assets{}
-	, scenes_directory{ scenes_directory }
-	, scene_library{}
-	, current_scene{ nullptr }
-	, is_running{ false }
+application_impl::application_impl(const sf::VideoMode&         mode,
+                                   const std::string&           title,
+                                   const std::filesystem::path& scenes_directory)
+    : window{ mode,
+	          title,
+	          sf::Style::Titlebar | sf::Style::Close }
+    , assets{}
+    , scenes_directory{ scenes_directory }
+    , scene_lib{}
+    , curr_scene{ nullptr }
+    , is_running{ false }
 {
 	if (!window.isOpen())
 	{
@@ -31,7 +35,7 @@ void application_impl::run(const std::string& scene_name)
 
 void application_impl::run()
 {
-	if (nullptr == current_scene)
+	if (nullptr == curr_scene)
 	{
 		return;
 	}
@@ -47,30 +51,24 @@ void application_impl::set_icon(const std::filesystem::path& icon_file)
 
 void application_impl::set_scene(const std::string& scene_name)
 {
-	using create_scene_fn = scene* (*)(application_interface&, asset_manager&);
+	using create_scene_fn = scene* (*)(application_if&, asset_manager&);
 
-	std::unique_ptr		  dynamic_library = std::make_unique<dylib>(scenes_directory, scene_name.data());
-	const create_scene_fn create_scene	  = reinterpret_cast<create_scene_fn>(dynamic_library->get_symbol("create_scene"));
-	scene* const		  scene_handle	  = create_scene(*this, assets);
-	std::unique_ptr		  next_scene	  = nullptr != scene_handle
-												? std::unique_ptr<scene>{ scene_handle }
-												: throw std::runtime_error{ std::format("Failed to create \"{}\" scene!", scene_name) };
+	std::unique_ptr       dynamic_lib  = std::make_unique<dylib::library>(scenes_directory / scene_name, dylib::decorations::os_default());
+	const create_scene_fn create_scene = reinterpret_cast<create_scene_fn>(dynamic_lib->get_symbol("create_scene"));
+	scene* const          scene_handle = create_scene(*this, assets);
+	std::unique_ptr       next_scene   = nullptr != scene_handle ? std::unique_ptr<scene>{ scene_handle }
+	                                                             : throw std::runtime_error{ std::format("Failed to create \"{}\" scene!", scene_name) };
 
-	previous_scene = std::move(current_scene);
-	current_scene = std::move(next_scene);
+	prev_scene = std::move(curr_scene);
+	curr_scene = std::move(next_scene);
 
-	previous_scene_library = std::move(scene_library);
-	scene_library = std::move(dynamic_library);
+	prev_scene_lib = std::move(scene_lib);
+	scene_lib      = std::move(dynamic_lib);
 }
 
 void application_impl::stop()
 {
 	is_running = false;
-}
-
-void application_impl::toggle_fullscreen()
-{
-	// TODO
 }
 
 void application_impl::run_game_loop()
@@ -91,29 +89,29 @@ void application_impl::run_game_loop()
 void application_impl::handle_events()
 {
 	assert(window.isOpen());
-	assert(nullptr != current_scene);
+	assert(nullptr != curr_scene);
 
 	while (const std::optional event = window.pollEvent())
 	{
-		current_scene->handle_event(*event);
+		curr_scene->handle_event(*event);
 	}
 }
 
 void application_impl::update_scene(sf::Clock& timer)
 {
-	current_scene->update(timer.restart().asSeconds());
-	previous_scene = nullptr;
-	previous_scene_library = nullptr;
+	curr_scene->update(timer.restart().asSeconds());
+	prev_scene     = nullptr;
+	prev_scene_lib = nullptr;
 }
 
 void application_impl::draw()
 {
 	assert(window.isOpen());
-	assert(nullptr != current_scene);
+	assert(nullptr != curr_scene);
 
 	window.clear();
 
-	for (const drawable_reference drawable : current_scene->get_drawables())
+	for (const auto& drawable : curr_scene->get_drawables())
 	{
 		window.draw(drawable.get());
 	}
@@ -122,4 +120,3 @@ void application_impl::draw()
 }
 
 } // namespace hob::engine
-

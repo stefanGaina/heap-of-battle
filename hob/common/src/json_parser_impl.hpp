@@ -10,7 +10,8 @@ namespace hob
 class json_parser_impl final
 {
 public:
-	json_parser_impl(std::string_view file_path, engine::asset_manager& assets);
+	json_parser_impl(std::string_view       file_path,
+	                 engine::asset_manager& assets);
 
 	std::vector<std::string> get_children() const;
 
@@ -25,4 +26,3 @@ private:
 };
 
 } // namespace hob
-

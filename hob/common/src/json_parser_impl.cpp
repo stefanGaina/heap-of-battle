@@ -5,9 +5,10 @@
 namespace hob
 {
 
-json_parser_impl::json_parser_impl(const std::string_view file_path, engine::asset_manager& assets)
-	: parser(nlohmann::json::parse(std::ifstream{ file_path.data() }))
-	, assets{ assets }
+json_parser_impl::json_parser_impl(const std::string_view file_path,
+                                   engine::asset_manager& assets)
+    : parser(nlohmann::json::parse(std::ifstream{ file_path.data() }))
+    , assets{ assets }
 {
 }
 
@@ -29,8 +30,13 @@ sprite_map json_parser_impl::get_sprites() const
 
 	for (const nlohmann::json& sprite : parser["sprites"])
 	{
-		sprites[sprite["name"]] = std::make_shared<sf::Sprite>(assets.create_sprite(sprite["texture"], { sprite["scale_x"], sprite["scale_y"] },
-						sf::IntRect{ { sprite["x"], sprite["y"] }, { sprite["width"], sprite["height"] } } ));
+		// Using std::make_shared leads to an inexplicable bug where Sprites are not drawn.
+		// The same works inside hob_engine, just not inside a plugin (Windows specific).
+		// This is why a raw pointer is first constructed and then moved to the shared pointer.
+		sf::Sprite* const temp  = new sf::Sprite{ assets.create_sprite(sprite["texture"],
+		                                                               { sprite["scale_x"], sprite["scale_y"] },
+		                                                               sf::IntRect{ { sprite["x"], sprite["y"] }, { sprite["width"], sprite["height"] } }) };
+		sprites[sprite["name"]] = std::shared_ptr<sf::Sprite>{ temp };
 	}
 
 	return sprites;
@@ -49,4 +55,3 @@ text_map json_parser_impl::get_texts() const
 }
 
 } // namespace hob
-

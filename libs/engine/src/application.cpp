@@ -5,8 +5,12 @@
 namespace hob::engine
 {
 
-application::application(const sf::VideoMode& mode, const std::string& title, const std::filesystem::path& scenes_directory)
-	: pimpl{ std::make_unique<application_impl>(mode, title, scenes_directory) }
+application::application(const sf::VideoMode&         mode,
+                         const std::string&           title,
+                         const std::filesystem::path& scenes_directory)
+    : pimpl{ std::make_unique<application_impl>(mode,
+	                                            title,
+	                                            scenes_directory) }
 {
 }
 
@@ -42,11 +46,4 @@ void application::stop()
 	pimpl->stop();
 }
 
-void application::toggle_fullscreen()
-{
-	assert(nullptr != pimpl);
-	pimpl->toggle_fullscreen();
-}
-
 } // namespace hob::engine
-

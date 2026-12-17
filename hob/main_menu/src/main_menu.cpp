@@ -1,17 +1,23 @@
 #include "main_menu.hpp"
 
-#include "asset_manager.hpp"
-#include "application_interface.hpp"
-
 #include <print>
+
+#include "application_if.hpp"
+#include "asset_manager.hpp"
+#include "config_path.hpp"
+#include "export.hpp"
 
 namespace hob
 {
 
-main_menu::main_menu(engine::application_interface& app_interface, engine::asset_manager& assets)
-	: scene{ app_interface, assets }
-	, song{ assets.open_music("assets/music/theme.flac") }
-	, sprites{ json_parser{ "configuration/main_menu.json", assets }.get_sprites() }
+main_menu::main_menu(engine::application_if& app,
+                     engine::asset_manager&  assets)
+    : scene{ app,
+	         assets }
+    , song{ assets.open_music("assets/music/theme.flac") }
+    , sprites{ json_parser{ config_path("main_menu"),
+	                        assets }
+	               .get_sprites() }
 {
 	song.setVolume(10.0f);
 	song.play();
@@ -21,9 +27,9 @@ engine::drawable_list main_menu::get_drawables()
 {
 	engine::drawable_list drawables = {};
 
-	for (const std::pair<std::string, std::shared_ptr<sf::Sprite>> drawable : sprites)
+	for (const auto& [_, sprite] : sprites)
 	{
-		drawables.push_front(*drawable.second);
+		drawables.push_front(*sprite);
 	}
 
 	return drawables;
@@ -33,7 +39,7 @@ void main_menu::on_event(const sf::Event::KeyPressed& event)
 {
 	try
 	{
-		app_interface.set_scene("hob_map1");
+		app.set_scene("hob_map1");
 	}
 	catch (const std::exception& exception)
 	{
@@ -41,11 +47,12 @@ void main_menu::on_event(const sf::Event::KeyPressed& event)
 	}
 }
 
-extern "C" engine::scene* create_scene(engine::application_interface& app_interface, engine::asset_manager& assets)
+extern "C" HOB_API engine::scene* create_scene(engine::application_if& app,
+                                               engine::asset_manager&  assets)
 {
 	try
 	{
-		return new main_menu{ app_interface, assets };
+		return new main_menu{ app, assets };
 	}
 	catch (const std::exception& exception)
 	{
@@ -55,4 +62,3 @@ extern "C" engine::scene* create_scene(engine::application_interface& app_interf
 }
 
 } // namespace hob
-

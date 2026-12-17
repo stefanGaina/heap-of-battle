@@ -1,13 +1,15 @@
 #include "scene.hpp"
-#include "application_interface.hpp"
+
+#include "application_if.hpp"
 
 namespace hob::engine
 {
 
-scene::scene(application_interface& app_interface, asset_manager& assets)
-	: assets{ assets }
-	, app_interface{ app_interface }
-	, children{}
+scene::scene(application_if& app,
+             asset_manager&  assets)
+    : assets{ assets }
+    , app{ app }
+    , children{}
 {
 }
 
@@ -20,10 +22,11 @@ void scene::handle_event(const sf::Event& event)
 		child->handle_event(event);
 	}
 
-	event.visit([this](auto&& event)
-	{
-		on_event(event);
-	});
+	event.visit(
+	    [this](auto&& event)
+	    {
+		    on_event(event);
+	    });
 }
 
 void scene::update(const float delta_time)
@@ -39,7 +42,7 @@ void scene::update(const float delta_time)
 void scene::on_event(const sf::Event::Closed& event)
 {
 	(void)event;
-	app_interface.stop();
+	app.stop();
 }
 
 void scene::on_event(const sf::Event::Resized& event)
@@ -158,4 +161,3 @@ void scene::on_update(const float delta_time)
 }
 
 } // namespace hob::engine
-

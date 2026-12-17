@@ -1,23 +1,27 @@
 #pragma once
 
+#include <SFML/Audio/Music.hpp>
+#include <SFML/Audio/Sound.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Text.hpp>
-#include <SFML/Audio/Sound.hpp>
-#include <SFML/Audio/Music.hpp>
+
+#include "export.hpp"
 
 namespace hob::engine
 {
 
 class asset_manager_impl;
 
-class asset_manager final
+class HOB_API asset_manager final
 {
 public:
 	asset_manager();
 
 	~asset_manager() noexcept;
 
-	sf::Sprite create_sprite(const std::filesystem::path& texture_path, const sf::Vector2f& scale, const sf::IntRect& dimension = {});
+	sf::Sprite create_sprite(const std::filesystem::path& texture_path,
+	                         const sf::Vector2f&          scale,
+	                         const sf::IntRect&           dimension = {});
 
 	sf::Text create_text(const std::filesystem::path& font_path);
 
@@ -34,4 +38,3 @@ private:
 };
 
 } // namespace hob::engine
-
