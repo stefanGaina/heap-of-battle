@@ -1,7 +1,5 @@
 #include "main_menu.hpp"
 
-#include <print>
-
 #include "application_if.hpp"
 #include "asset_manager.hpp"
 #include "config_path.hpp"
@@ -43,7 +41,7 @@ void main_menu::on_event(const sf::Event::KeyPressed& event)
 	}
 	catch (const std::exception& exception)
 	{
-		std::println("{}", exception.what());
+		spdlog::critical("Exception caught: {}", exception.what());
 	}
 }
 
@@ -56,7 +54,7 @@ extern "C" HOB_API engine::scene* create_scene(engine::application_if& app,
 	}
 	catch (const std::exception& exception)
 	{
-		std::println("{}", exception.what());
+		spdlog::critical("Exception caught: {}", exception.what());
 		return nullptr;
 	}
 }

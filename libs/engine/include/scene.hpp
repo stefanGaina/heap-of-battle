@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics/Drawable.hpp>
 #include <SFML/Window/Event.hpp>
+#include <spdlog/spdlog.h>
 #include <forward_list>
 #include <memory>
 #include <vector>

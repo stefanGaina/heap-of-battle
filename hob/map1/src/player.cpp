@@ -14,7 +14,10 @@ player::player(engine::application_if& app,
     , curr_frame{ 0UL }
     , is_moving{ false }
 {
-	initialize(config_file, assets);
+	const json_parser parser = { config_file, assets };
+
+	sprites     = parser.get_sprites();
+	curr_sprite = sprites["up_idle"];
 }
 
 engine::drawable_list player::get_drawables()
@@ -63,15 +66,6 @@ void player::on_update(const float delta_time)
 		curr_frame  = (curr_frame + 1) % ANIMATION_TEST.size();
 		curr_sprite = sprites[ANIMATION_TEST[curr_frame]];
 	}
-}
-
-void player::initialize(const std::string_view config_file,
-                        engine::asset_manager& assets)
-{
-	const json_parser parser = { config_file, assets };
-
-	sprites     = parser.get_sprites();
-	curr_sprite = sprites["up_idle"];
 }
 
 } // namespace hob

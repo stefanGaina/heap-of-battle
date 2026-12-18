@@ -2,16 +2,17 @@
 
 set -e
 
-FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '^src/.*\.\(cpp\|hpp\)$' || true)
+git diff --cached --name-only --diff-filter=ACM -z |
+while IFS= read -r -d '' file; do
 
-if [ -z "$FILES" ]; then
-	exit 0
-fi
+    case "$file" in
+        *.cpp|*.hpp)
+            echo "Formatting $file"
 
-for file in $FILES; do
-	echo "Formatting $file"
-	clang-format -i "$file"
-	git add "$file"
+            clang-format -i "$file"
+
+            git add -- "$file"
+            ;;
+    esac
+
 done
-
-exit 0

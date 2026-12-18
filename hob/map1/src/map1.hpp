@@ -12,9 +12,6 @@ public:
 	     engine::asset_manager&  assets);
 
 	engine::drawable_list get_drawables() override;
-
-private:
-	void initialize();
 };
 
 } // namespace hob

@@ -23,9 +23,6 @@ private:
 
 	void on_update(float delta_time) override;
 
-	void initialize(std::string_view       config_file,
-	                engine::asset_manager& assets);
-
 private:
 	//	using animation_map = std::unordered_map<std::string_view, animation>;
 

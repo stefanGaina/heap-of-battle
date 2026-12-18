@@ -2,51 +2,53 @@
 
 #include <SFML/Graphics/Image.hpp>
 
+#include "config.hpp"
 #include "scene.hpp"
 
 namespace hob::engine
 {
 
-application_impl::application_impl(const sf::VideoMode&         mode,
-                                   const std::string&           title,
-                                   const std::filesystem::path& scenes_directory)
-    : window{ mode,
-	          title,
-	          sf::Style::Titlebar | sf::Style::Close }
+application_impl::application_impl(const std::string_view config_file)
+    : window{}
     , assets{}
-    , scenes_directory{ scenes_directory }
+    , scenes_directory{}
     , scene_lib{}
     , curr_scene{ nullptr }
     , is_running{ false }
 {
+	config config = config_file;
+
+	SPDLOG_DEBUG("Creating window...");
+
+	window.create(sf::VideoMode{ { config.get_width(), config.get_height() } }, config.get_title(), sf::Style::Titlebar | sf::Style::Close);
 	if (!window.isOpen())
 	{
 		throw std::runtime_error{ "Failed to create window!" };
 	}
+	window.setIcon(sf::Image{ config.get_icon() });
+
+	SPDLOG_INFO("Window has been created successfully!");
+
+	scenes_directory = config.get_scenes_directory();
+	set_scene(config.get_starting_scene());
 }
 
 application_impl::~application_impl() noexcept = default;
 
-void application_impl::run(const std::string& scene_name)
-{
-	set_scene(scene_name);
-	run_game_loop();
-}
-
 void application_impl::run()
 {
-	if (nullptr == curr_scene)
+	assert(nullptr != curr_scene);
+	assert(!is_running);
+
+	sf::Clock timer = {};
+
+	is_running = true;
+	while (is_running)
 	{
-		return;
+		handle_events();
+		update_scene(timer);
+		draw();
 	}
-
-	run_game_loop();
-}
-
-void application_impl::set_icon(const std::filesystem::path& icon_file)
-{
-	assert(window.isOpen());
-	window.setIcon(sf::Image{ icon_file });
 }
 
 void application_impl::set_scene(const std::string& scene_name)
@@ -69,21 +71,6 @@ void application_impl::set_scene(const std::string& scene_name)
 void application_impl::stop()
 {
 	is_running = false;
-}
-
-void application_impl::run_game_loop()
-{
-	assert(!is_running);
-
-	sf::Clock timer = {};
-
-	is_running = true;
-	while (is_running)
-	{
-		handle_events();
-		update_scene(timer);
-		draw();
-	}
 }
 
 void application_impl::handle_events()
@@ -111,7 +98,7 @@ void application_impl::draw()
 
 	window.clear();
 
-	for (const auto& drawable : curr_scene->get_drawables())
+	for (const drawable_ref& drawable : curr_scene->get_drawables())
 	{
 		window.draw(drawable.get());
 	}
