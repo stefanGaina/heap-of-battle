@@ -13,11 +13,12 @@ asset_manager::asset_manager()
 asset_manager::~asset_manager() noexcept = default;
 
 sf::Sprite asset_manager::create_sprite(const std::filesystem::path& texture_path,
+                                        const sf::IntRect&           dimension,
                                         const sf::Vector2f&          scale,
-                                        const sf::IntRect&           dimension)
+                                        const sf::Vector2f&          origin)
 {
 	assert(nullptr != pimpl);
-	return pimpl->create_sprite(texture_path, scale, dimension);
+	return pimpl->create_sprite(texture_path, dimension, scale, origin);
 }
 
 sf::Text asset_manager::create_text(const std::filesystem::path& font_path)

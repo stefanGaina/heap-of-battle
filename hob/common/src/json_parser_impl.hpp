@@ -20,6 +20,9 @@ public:
 	text_map get_texts() const;
 
 private:
+	sf::Sprite* get_sprite(const nlohmann::json& sprite) const;
+
+private:
 	const nlohmann::json parser;
 
 	engine::asset_manager& assets;

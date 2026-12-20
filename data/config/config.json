@@ -3,11 +3,12 @@
     "height": 900,
     "title": "heap-of-battle",
     "icon": "assets/textures/icon.png",
+    "joystick_threshold": 10.0,
     "scenes_directory": ".",
     "starting_scene": "hob_main_menu",
     "console_sink": {
         "level": 0,
-        "pattern": "%^[%Y-%m-%d %T.%e] [%l] [%s:%#] %v%$"
+        "pattern": "[%Y-%m-%d %T.%e] [%^%l%$] [%s:%#] %v"
     },
     "file_sink": {
         "level": 0,
@@ -15,4 +16,3 @@
         "file": "logs/log"
     }
 }
- 

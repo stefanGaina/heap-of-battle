@@ -41,20 +41,22 @@ void main_menu::on_event(const sf::Event::KeyPressed& event)
 	}
 	catch (const std::exception& exception)
 	{
-		spdlog::critical("Exception caught: {}", exception.what());
+		SPDLOG_CRITICAL("Exception caught: {}", exception.what());
 	}
 }
 
 extern "C" HOB_API engine::scene* create_scene(engine::application_if& app,
                                                engine::asset_manager&  assets)
 {
+	SPDLOG_DEBUG("Main menu is being created.");
+
 	try
 	{
 		return new main_menu{ app, assets };
 	}
 	catch (const std::exception& exception)
 	{
-		spdlog::critical("Exception caught: {}", exception.what());
+		SPDLOG_CRITICAL("Exception caught: {}", exception.what());
 		return nullptr;
 	}
 }

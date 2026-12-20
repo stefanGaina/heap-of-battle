@@ -17,8 +17,9 @@ public:
 	asset_manager_impl();
 
 	sf::Sprite create_sprite(const std::filesystem::path& texture_path,
+	                         const sf::IntRect&           dimension,
 	                         const sf::Vector2f&          scale,
-	                         const sf::IntRect&           dimension);
+	                         const sf::Vector2f&          origin);
 
 	sf::Text create_text(const std::filesystem::path& font_path);
 

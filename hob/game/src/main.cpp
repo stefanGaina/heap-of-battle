@@ -14,7 +14,7 @@ std::int32_t main(const std::int32_t argc,
 	}
 	catch (std::exception& exception)
 	{
-		spdlog::critical("Exception caught: {}", exception.what());
+		SPDLOG_CRITICAL("Exception caught: {}", exception.what());
 		return EXIT_FAILURE;
 	}
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include <string>
 #include <spdlog/spdlog.h>
+#include <string>
 
 #include "export.hpp"
 

@@ -18,6 +18,8 @@ public:
 
 	std::string get_icon() const;
 
+	float get_joystick_threshold() const;
+
 	std::string get_scenes_directory() const;
 
 	std::string get_starting_scene() const;

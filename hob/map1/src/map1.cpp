@@ -32,13 +32,15 @@ engine::drawable_list map1::get_drawables()
 extern "C" HOB_API engine::scene* create_scene(engine::application_if& app,
                                                engine::asset_manager&  assets)
 {
+	SPDLOG_DEBUG("Map1 is being created.");
+
 	try
 	{
 		return new map1{ app, assets };
 	}
 	catch (const std::exception& exception)
 	{
-		spdlog::critical("Exception caught: {}", exception.what());
+		SPDLOG_CRITICAL("Exception caught: {}", exception.what());
 		return nullptr;
 	}
 }

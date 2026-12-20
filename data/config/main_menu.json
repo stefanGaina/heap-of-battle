@@ -4,12 +4,10 @@
         {
             "name": "background",
             "texture": "assets/textures/background.png",
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0,
-            "scale_x": 0.85,
-            "scale_y": 0.85
+            "frame": { "x": 0, "y": 0, "w": 0, "h": 0 },
+            "original": { "w": 0, "h": 0 },
+            "trim_offset": { "x": 0, "y": 0, "w": 0, "h": 0 },
+            "scale": { "x": 0.85, "y": 0.85 }
         }
     ]
 }

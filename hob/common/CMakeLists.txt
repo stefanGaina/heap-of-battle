@@ -5,6 +5,7 @@ target_sources(hob_common PRIVATE ${SOURCES})
 
 target_compile_definitions(hob_common
 	PRIVATE HOB_EXPORTS
+	SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE
 )
 
 target_include_directories(hob_common

@@ -16,16 +16,18 @@ application_impl::application_impl(const std::string_view config_file)
     , curr_scene{ nullptr }
     , is_running{ false }
 {
-	config config = config_file;
+	const config config = config_file;
 
-	SPDLOG_DEBUG("Creating window...");
+	SPDLOG_DEBUG("Window is being created.");
 
+	// TODO: make it fullscreen.
 	window.create(sf::VideoMode{ { config.get_width(), config.get_height() } }, config.get_title(), sf::Style::Titlebar | sf::Style::Close);
 	if (!window.isOpen())
 	{
 		throw std::runtime_error{ "Failed to create window!" };
 	}
 	window.setIcon(sf::Image{ config.get_icon() });
+	window.setJoystickThreshold(config.get_joystick_threshold());
 
 	SPDLOG_INFO("Window has been created successfully!");
 
@@ -40,6 +42,8 @@ void application_impl::run()
 	assert(nullptr != curr_scene);
 	assert(!is_running);
 
+	SPDLOG_INFO("Game loop is being started!");
+
 	sf::Clock timer = {};
 
 	is_running = true;
@@ -53,6 +57,8 @@ void application_impl::run()
 
 void application_impl::set_scene(const std::string& scene_name)
 {
+	SPDLOG_INFO("Scene is being set: \"{}/{}\"", scenes_directory.string(), scene_name);
+
 	using create_scene_fn = scene* (*)(application_if&, asset_manager&);
 
 	std::unique_ptr       dynamic_lib  = std::make_unique<dylib::library>(scenes_directory / scene_name, dylib::decorations::os_default());
@@ -70,6 +76,7 @@ void application_impl::set_scene(const std::string& scene_name)
 
 void application_impl::stop()
 {
+	SPDLOG_INFO("Game loop is being stopped!");
 	is_running = false;
 }
 

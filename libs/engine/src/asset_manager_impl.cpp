@@ -12,13 +12,16 @@ asset_manager_impl::asset_manager_impl()
 }
 
 sf::Sprite asset_manager_impl::create_sprite(const std::filesystem::path& texture_path,
+                                             const sf::IntRect&           dimension,
                                              const sf::Vector2f&          scale,
-                                             const sf::IntRect&           dimension)
+                                             const sf::Vector2f&          origin)
 {
 	sf::Sprite sprite =
 	    sf::IntRect{ { 0, 0 }, { 0, 0 } } == dimension ? sf::Sprite{ get_texture(texture_path) } : sf::Sprite{ get_texture(texture_path), dimension };
 
 	sprite.setScale(scale);
+	sprite.setOrigin(origin);
+
 	return sprite;
 }
 
