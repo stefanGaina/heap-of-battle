@@ -19,8 +19,12 @@ public:
 
 	text_map get_texts() const;
 
+	animation_map get_animations() const;
+
 private:
 	sf::Sprite* get_sprite(const nlohmann::json& sprite) const;
+
+	animation get_animation(const nlohmann::json& animation) const;
 
 private:
 	const nlohmann::json parser;

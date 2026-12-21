@@ -33,7 +33,7 @@ sprite_map json_parser_impl::get_sprites() const
 		// Using std::make_shared leads to an inexplicable bug where Sprites are not drawn.
 		// The same works inside hob_engine, just not inside a plugin (Windows specific).
 		// This is why a raw pointer is first constructed and then moved to the shared pointer.
-		sprites[sprite.at("name")] = std::shared_ptr<sf::Sprite>{ get_sprite(sprite) };
+		sprites.emplace(sprite.at("name"), std::shared_ptr<sf::Sprite>{ get_sprite(sprite) });
 	}
 
 	return sprites;
@@ -51,6 +51,18 @@ text_map json_parser_impl::get_texts() const
 	return texts;
 }
 
+animation_map json_parser_impl::get_animations() const
+{
+	animation_map animations = {};
+
+	for (const nlohmann::json& animation : parser.at("animations"))
+	{
+		animations.emplace(animation.at("name"), get_animation(animation));
+	}
+
+	return animations;
+}
+
 sf::Sprite* json_parser_impl::get_sprite(const nlohmann::json& sprite) const
 {
 	const nlohmann::json& frame       = sprite.at("frame");
@@ -62,6 +74,18 @@ sf::Sprite* json_parser_impl::get_sprite(const nlohmann::json& sprite) const
 	                                      original.at("h").get<float>() - trim_offset.at("y").get<float>() };
 
 	return new sf::Sprite{ assets.create_sprite(sprite.at("texture"), dimension, { scale.at("x"), scale.at("y") }, origin) };
+}
+
+animation json_parser_impl::get_animation(const nlohmann::json& animation) const
+{
+	std::vector<std::string> frames = {};
+
+	for (const nlohmann::json& frame : animation.at("frames"))
+	{
+		frames.push_back(frame);
+	}
+
+	return frames;
 }
 
 } // namespace hob

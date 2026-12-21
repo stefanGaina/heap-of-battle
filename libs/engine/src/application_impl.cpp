@@ -18,6 +18,9 @@ application_impl::application_impl(const std::string_view config_file)
 {
 	const config config = config_file;
 
+	SPDLOG_DEBUG("Using SFML version: {}.{}.{}.", SFML_VERSION_MAJOR, SFML_VERSION_MINOR, SFML_VERSION_PATCH);
+	// SPDLOG_DEBUG("Using dylib version: {}.{}.{}.", DYLIB_VERSION_MAJOR, DYLIB_VERSION_MINOR, DYLIB_VERSION_PATCH);
+	SPDLOG_DEBUG("Using nlohmann_json version: {}.{}.{}.", NLOHMANN_JSON_VERSION_MAJOR, NLOHMANN_JSON_VERSION_MINOR, NLOHMANN_JSON_VERSION_PATCH);
 	SPDLOG_DEBUG("Window is being created.");
 
 	// TODO: make it fullscreen.

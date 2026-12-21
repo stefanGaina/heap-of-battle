@@ -21,14 +21,18 @@ private:
 
 	void on_update(float delta_time) override;
 
+	void update_animation();
+
+	void change_sprite(const std::string& new_sprite);
+
 private:
-	using animation_map = std::unordered_map<std::string_view, animation>;
+	using animation_ref = std::optional<std::reference_wrapper<animation>>;
 
 	sprite_map sprites;
 
 	animation_map animations;
 
-	animation& curr_animation;
+	animation_ref curr_animation;
 
 	std::shared_ptr<sf::Sprite> curr_sprite;
 

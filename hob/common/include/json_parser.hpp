@@ -1,5 +1,6 @@
 #pragma once
 
+#include "animation.hpp"
 #include "asset_manager.hpp"
 #include "export.hpp"
 
@@ -14,6 +15,8 @@ using text_map = std::unordered_map<std::string, std::shared_ptr<sf::Text>>;
 
 using texture_map = std::unordered_map<std::string, std::shared_ptr<sf::Texture>>;
 
+using animation_map = std::unordered_map<std::string, animation>;
+
 class HOB_API json_parser final
 {
 public:
@@ -27,6 +30,8 @@ public:
 	sprite_map get_sprites() const;
 
 	text_map get_texts() const;
+
+	animation_map get_animations() const;
 
 private:
 	const std::unique_ptr<json_parser_impl> pimpl;

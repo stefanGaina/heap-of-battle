@@ -32,4 +32,10 @@ text_map json_parser::get_texts() const
 	return pimpl->get_texts();
 }
 
+animation_map json_parser::get_animations() const
+{
+	assert(nullptr != pimpl);
+	return pimpl->get_animations();
+}
+
 } // namespace hob
