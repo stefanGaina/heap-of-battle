@@ -1,6 +1,7 @@
 #include "map1.hpp"
 
 #include "application_if.hpp"
+#include "background.hpp"
 #include "config_path.hpp"
 #include "json_parser.hpp"
 #include "player.hpp"
@@ -14,7 +15,9 @@ map1::map1(engine::application_if& app,
 	         assets }
 {
 	const json_parser parser = { config_path("map1"), assets };
+
 	children.push_back(std::make_unique<player>(app, assets, parser.get_children()[0]));
+	children.push_back(std::make_unique<background>(app, assets, parser.get_children()[1]));
 }
 
 engine::drawable_list map1::get_drawables()

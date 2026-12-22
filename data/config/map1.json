@@ -1,5 +1,6 @@
 {
     "children": [
-        "config/map1_player.json"
+        "config/map1_player.json",
+        "config/map1_background.json"
     ]
 }

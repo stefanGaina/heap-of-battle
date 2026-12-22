@@ -1,5 +1,7 @@
 #include "asset_manager_impl.hpp"
 
+#include <spdlog/spdlog.h>
+
 namespace hob::engine
 {
 
@@ -14,12 +16,14 @@ asset_manager_impl::asset_manager_impl()
 sf::Sprite asset_manager_impl::create_sprite(const std::filesystem::path& texture_path,
                                              const sf::IntRect&           dimension,
                                              const sf::Vector2f&          scale,
+                                             const sf::Vector2f&          position,
                                              const sf::Vector2f&          origin)
 {
 	sf::Sprite sprite =
 	    sf::IntRect{ { 0, 0 }, { 0, 0 } } == dimension ? sf::Sprite{ get_texture(texture_path) } : sf::Sprite{ get_texture(texture_path), dimension };
 
 	sprite.setScale(scale);
+	sprite.setPosition(position);
 	sprite.setOrigin(origin);
 
 	return sprite;

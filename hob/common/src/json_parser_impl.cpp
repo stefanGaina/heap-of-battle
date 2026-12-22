@@ -67,13 +67,16 @@ sf::Sprite* json_parser_impl::get_sprite(const nlohmann::json& sprite) const
 {
 	const nlohmann::json& frame       = sprite.at("frame");
 	const nlohmann::json& scale       = sprite.at("scale");
+	const nlohmann::json& position    = sprite.at("position");
 	const nlohmann::json& original    = sprite.at("original");
 	const nlohmann::json& trim_offset = sprite.at("trim_offset");
 	const sf::IntRect     dimension   = { { frame.at("x"), frame.at("y") }, { frame.at("w"), frame.at("h") } };
 	const sf::Vector2f    origin      = { original.at("w").get<float>() / 2.0f - trim_offset.at("x").get<float>(),
 	                                      original.at("h").get<float>() - trim_offset.at("y").get<float>() };
 
-	return new sf::Sprite{ assets.create_sprite(sprite.at("texture"), dimension, { scale.at("x"), scale.at("y") }, origin) };
+	return new sf::Sprite{
+		assets.create_sprite(sprite.at("texture"), dimension, { scale.at("x"), scale.at("y") }, { position.at("x"), position.at("y") }, origin)
+	};
 }
 
 animation json_parser_impl::get_animation(const nlohmann::json& animation) const
